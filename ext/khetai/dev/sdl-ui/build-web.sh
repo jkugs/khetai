@@ -4,10 +4,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-EMSDK_ENV="${EMSDK_ENV:-$HOME/workspace/emsdk/emsdk_env.sh}"
+EMSDK_ENV="${EMSDK_ENV:-$HOME/emsdk/emsdk_env.sh}"
 source "$EMSDK_ENV" >/dev/null 2>&1
 
-[ -f build-wasm/CMakeCache.txt ] || emcmake cmake -S . -B build-wasm -DSDL3_DIR="$PWD/SDL3-wasm/build-wasm"
+[ -f build-wasm/CMakeCache.txt ] || emcmake cmake -S . -B build-wasm -DCMAKE_BUILD_TYPE=Release
 emmake make -C build-wasm -j4
 
 rm -rf dist

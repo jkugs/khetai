@@ -4,8 +4,8 @@
 CXX = g++
 CC = gcc
 CXXFLAGS = -std=c++17 $(shell fltk-config --cxxflags) -fPIC -MMD -MP
-CFLAGS = -std=c11 -fPIC -MMD -MP
-LDFLAGS = $(shell fltk-config --ldflags) -lfltk_images -lfltk_png -lfltk_z -ldl
+CFLAGS = -std=c11 -fPIC -O3 -MMD -MP
+LDFLAGS = $(shell fltk-config --use-images --ldflags) -ldl
 
 # Application name
 APP = khet

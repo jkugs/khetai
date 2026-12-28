@@ -25,10 +25,18 @@ A Khet game built with SDL3. Uses KhetAI for moves. Can be compiled for WebAssem
 
 All commands should be run from inside the `sdl-ui` directory.
 
+SDL3 is a git submodule in `vendor/SDL`, pinned to a release and compiled as part of the build. Fetch it once after cloning:
+
+```bash
+git submodule update --init
+```
+
+On Linux, the desktop build also needs the X11/Wayland development packages listed in SDL's [README-linux](https://github.com/libsdl-org/SDL/blob/main/docs/README-linux.md).
+
 ### Desktop
 
 ```bash
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build/
 ./build/khet-sdl
 ```
@@ -36,27 +44,13 @@ cmake --build build/
 ### WASM
 
 ```bash
-source ~/path/to/emsdk/emsdk_env.sh
-emcmake cmake -S . -B build-wasm -DSDL3_DIR=$PWD/SDL3-wasm/build-wasm
+source ~/emsdk/emsdk_env.sh
+emcmake cmake -S . -B build-wasm -DCMAKE_BUILD_TYPE=Release
 emmake make -C build-wasm -j4
 emrun --no_browser --port 8080 build-wasm
 ```
 
 Then open [http://localhost:8080](http://localhost:8080) in your browser.
-
----
-
-### Setup SDL3 for WASM (one-time)
-
-```bash
-git clone https://github.com/libsdl-org/SDL.git SDL3-wasm
-cd SDL3-wasm
-git checkout release-3.2.x
-mkdir build-wasm && cd build-wasm
-source ~/path/to/emsdk/emsdk_env.sh
-emcmake cmake .. -DSDL_TESTS=OFF
-emmake make -j4
-```
 
 ---
 
@@ -79,5 +73,5 @@ python3 -m http.server 8000 -d dist   # optional local check
 npx vercel deploy dist --prod
 ```
 
-`build-web.sh` expects emsdk at `~/workspace/emsdk` (override with `EMSDK_ENV`). The page shell
+`build-web.sh` expects emsdk at `~/emsdk` (override with `EMSDK_ENV`). The page shell
 (`index.html`, cursor, icon) lives in `web/`.

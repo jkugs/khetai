@@ -1,0 +1,4 @@
+[submodule "ext/khetai/dev/sdl-ui/vendor/SDL"]
+	path = ext/khetai/dev/sdl-ui/vendor/SDL
+	url = https://github.com/libsdl-org/SDL.git
+	shallow = true

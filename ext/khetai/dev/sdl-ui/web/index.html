@@ -99,11 +99,10 @@
 
       canvas {
         background-color: #000000;
-        border-radius: 16px;
-        border: 4px solid #4e0000;
-        box-shadow: 0 0 20px rgba(255, 0, 0, 0.4),
-          0 0 8px rgba(0, 0, 0, 0.8) inset;
-        margin: 1rem 0;
+        border-radius: 12px;
+        /* Frame is a shadow: a real border or padding breaks SDL's canvas sizing */
+        box-shadow: 0 0 0 4px #4e0000, 0 0 20px 4px rgba(255, 0, 0, 0.4);
+        margin: calc(1rem + 4px) 0;
         cursor: url("ankh-cursor.png") 16 12, auto;
       }
 

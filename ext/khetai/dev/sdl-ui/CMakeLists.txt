@@ -1,8 +1,13 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.16)
 project(KhetSDL C)
 
-# Find SDL3 package
-find_package(SDL3 REQUIRED)
+# Build SDL3 from the pinned submodule, linked statically
+if (NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/vendor/SDL/CMakeLists.txt")
+    message(FATAL_ERROR "SDL submodule is missing. Run: git submodule update --init")
+endif()
+set(SDL_SHARED OFF)
+set(SDL_STATIC ON)
+add_subdirectory(vendor/SDL EXCLUDE_FROM_ALL)
 
 # Define the source files
 set(SOURCES
@@ -21,9 +26,7 @@ target_include_directories(khet-sdl PRIVATE ${CMAKE_SOURCE_DIR} ../../)
 # Emscripten options for wasm target
 if (CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
     set(CMAKE_EXECUTABLE_SUFFIX ".html")
-    add_compile_options(-sUSE_SDL=3)
     add_link_options(
-        -sUSE_SDL=3
         -sALLOW_MEMORY_GROWTH=1
         -sNO_EXIT_RUNTIME=1
     )
