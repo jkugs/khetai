@@ -10,8 +10,9 @@ source "$EMSDK_ENV" >/dev/null 2>&1
 [ -f build-wasm/CMakeCache.txt ] || emcmake cmake -S . -B build-wasm -DCMAKE_BUILD_TYPE=Release
 emmake make -C build-wasm -j4
 
-rm -rf dist
+# Clear old output but keep dist/.vercel, which links to the Vercel project
 mkdir -p dist
+find dist -mindepth 1 -maxdepth 1 ! -name .vercel -exec rm -rf {} +
 cp web/* dist/
 cp build-wasm/khet-sdl.js build-wasm/khet-sdl.wasm dist/
 echo "built dist/: $(ls dist | tr '\n' ' ')"
