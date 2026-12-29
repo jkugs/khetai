@@ -78,7 +78,7 @@ To build the gem from source, you'll need:
 
 ## Build and Deploy Commands
 
-This project uses `asdf` as the version manager for Ruby. However, any Ruby version >= `2.3.0` should work to compile this gem.
+This project uses `mise` as the version manager for Ruby (the version is pinned in `.tool-versions`, which `asdf` can also read). However, any Ruby version >= `2.3.0` should work to compile this gem.
 
     $ gem install bundler
     $ bundle install
